@@ -2,10 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "app.py": {
-      "includeFiles": [
-        "model.joblib",
-        "index.html"
-      ]
+      "includeFiles": "{model.joblib,index.html}"
     }
   }
 }
