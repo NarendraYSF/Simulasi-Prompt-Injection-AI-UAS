@@ -11,10 +11,12 @@ Simulasi lokal minimalis deteksi *prompt injection* (mendukung bahasa **Inggris 
 
 ## Cara Menjalankan
 
-1. Pasang dependensi:
+1. Pasang dependensi server (`requirements.txt`), atau dependensi lengkap termasuk pelatihan (`requirements-train.txt`):
 
 ```powershell
 pip install -r requirements.txt
+# atau untuk melatih ulang model dengan train.py:
+# pip install -r requirements-train.txt
 ```
 
 2. Jalankan pelatihan model (sekali jalan; memerlukan akses & token Hugging Face untuk gated dataset `hackaprompt/hackaprompt-dataset`, serta akan mengunduh paket offline `translate-en_id` bila belum tersedia):

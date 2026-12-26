@@ -15,7 +15,7 @@ import numpy as np
 import skfuzzy as fuzz
 import uvicorn
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -286,11 +286,11 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Prompt Injection Detector", lifespan=lifespan)
 
 
-@app.get("/")
-def serve_index() -> FileResponse:
+@app.get("/", response_class=HTMLResponse)
+def serve_index() -> HTMLResponse:
     if not INDEX_PATH.exists():
         raise HTTPException(status_code=404, detail="index.html tidak ditemukan")
-    return FileResponse(INDEX_PATH)
+    return HTMLResponse(content=INDEX_PATH.read_text(encoding="utf-8"))
 
 
 @app.get("/api/health")
