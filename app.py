@@ -15,12 +15,13 @@ import numpy as np
 import skfuzzy as fuzz
 import uvicorn
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model.joblib"
 INDEX_PATH = BASE_DIR / "index.html"
+FAVICON_PATH = BASE_DIR / "favicon.ico"
 
 TERM_LABELS = {"R": "Rendah", "S": "Sedang", "T": "Tinggi"}
 
@@ -291,6 +292,17 @@ def serve_index() -> HTMLResponse:
     if not INDEX_PATH.exists():
         raise HTTPException(status_code=404, detail="index.html tidak ditemukan")
     return HTMLResponse(content=INDEX_PATH.read_text(encoding="utf-8"))
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def serve_favicon() -> Response:
+    if not FAVICON_PATH.exists():
+        raise HTTPException(status_code=404, detail="favicon.ico tidak ditemukan")
+    return Response(
+        content=FAVICON_PATH.read_bytes(),
+        media_type="image/x-icon",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @app.get("/api/health")
